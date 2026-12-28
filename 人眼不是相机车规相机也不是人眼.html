@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+
+
+
+
+<html class="theme-next gemini" lang="zh-Hans">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta name="theme-color" content="#222">
+
+
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
+
+
+
+
+  
+  
+  
+  
+
+  
+    
+    
+  
+
+  
+    
+      
+    
+
+    
+  
+
+  
+
+  
+    
+      
+    
+
+    
+  
+
+  
+    
+      
+    
+
+    
+  
+
+  
+    
+    
+    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic|Roboto Slab:300,300italic,400,400italic,700,700italic|Lobster Two:300,300italic,400,400italic,700,700italic|PT Mono:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+  
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=5.1.4" rel="stylesheet" type="text/css" />
+
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png?v=5.1.4">
+
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png?v=5.1.4">
+
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png?v=5.1.4">
+
+
+  <link rel="mask-icon" href="/images/logo.svg?v=5.1.4" color="#222">
+
+
+
+
+
+  <meta name="keywords" content="自动驾驶," />
+
+
+
+
+
+
+
+
+
+
+<meta name="description" content="人眼是一套低带宽、超高能效、靠后端大脑强力补全的感知系统；车规相机是一套高带宽、高确定性、可标定可追溯的测量仪器。本文把两套系统各自摊开来看，并讨论自动驾驶感知真正该用的标尺。">
+<meta name="keywords" content="自动驾驶,">
+<meta property="og:type" content="article">
+<meta property="og:title" content="人眼不是相机，车规相机也不是人眼">
+<meta property="og:url" content="http://sheepwxy.github.io/人眼不是相机车规相机也不是人眼.html">
+<meta property="og:site_name" content="南浔遇雨">
+<meta property="og:description" content="人眼是一套低带宽、超高能效、靠后端大脑强力补全的感知系统；车规相机是一套高带宽、高确定性、可标定可追溯的测量仪器。本文把两套系统各自摊开来看，并讨论自动驾驶感知真正该用的标尺。">
+<meta property="og:locale" content="zh-Hans">
+<meta property="og:updated_time" content="2026-12-28T22:00:00+08:00">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="人眼不是相机，车规相机也不是人眼">
+<meta name="twitter:description" content="人眼是一套低带宽、超高能效、靠后端大脑强力补全的感知系统；车规相机是一套高带宽、高确定性、可标定可追溯的测量仪器。本文把两套系统各自摊开来看，并讨论自动驾驶感知真正该用的标尺。">
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '/',
+    scheme: 'Gemini',
+    version: '5.1.4',
+    sidebar: {"position":"right","display":"post","offset":24,"b2t":false,"scrollpercent":true,"onmobile":false},
+    fancybox: true,
+    tabs: true,
+    motion: {"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},
+    duoshuo: {
+      userId: '0',
+      author: '博主'
+    },
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+
+  <link rel="canonical" href="http://sheepwxy.github.io/人眼不是相机车规相机也不是人眼.html"/>
+
+
+
+
+
+  <title>人眼不是相机，车规相机也不是人眼 | 南浔遇雨</title>
+  
+
+
+
+
+
+
+
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-right page-post-detail">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/"  class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">南浔遇雨</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+      
+        <h1 class="site-subtitle" itemprop="description">博观而约取 厚积而薄发</h1>
+      
+  </div>
+
+  <div class="site-nav-toggle">
+    <button>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+<nav class="site-nav">
+  
+
+  
+    <ul id="menu" class="menu">
+      
+        
+        <li class="menu-item menu-item-home">
+          <a href="/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
+            
+            首页
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
+            
+            标签
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
+            
+            归档
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-envelope"></i> <br />
+            
+            关于
+          </a>
+        </li>
+      
+
+      
+        <li class="menu-item menu-item-search">
+          
+            <a href="javascript:;" class="popup-trigger">
+          
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />
+            
+            搜索
+          </a>
+        </li>
+      
+    </ul>
+  
+
+  
+    <div class="site-search">
+      
+  <div class="popup search-popup local-search-popup">
+  <div class="local-search-header clearfix">
+    <span class="search-icon">
+      <i class="fa fa-search"></i>
+    </span>
+    <span class="popup-btn-close">
+      <i class="fa fa-times-circle"></i>
+    </span>
+    <div class="local-search-input-wrapper">
+      <input autocomplete="off"
+             placeholder="搜索..." spellcheck="false"
+             type="text" id="local-search-input">
+    </div>
+  </div>
+  <div id="local-search-result"></div>
+</div>
+
+
+
+    </div>
+  
+</nav>
+
+
+
+ </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="http://sheepwxy.github.io/人眼不是相机车规相机也不是人眼.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="鲨鱼观海">
+      <meta itemprop="description" content="生活随笔 高效学习 自动驾驶 数据分析 交叉领域 读书笔记 Coder&Engineer">
+      <meta itemprop="image" content="/images/avatar.jpg">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="南浔遇雨">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h2 class="post-title" itemprop="name headline">人眼不是相机，车规相机也不是人眼</h2>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">写于</span>
+              
+              <time title="创建于" itemprop="dateCreated datePublished" datetime="2026-12-28T22:00:00+08:00">
+                2026-12-28
+              </time>
+            
+
+            
+
+            
+          </span>
+
+          
+
+          
+            
+          
+
+          
+          
+
+          
+
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <p>自动驾驶行业有一个绕不开的说法：机器的视觉要「超过人眼」。于是各种对比随之而来——人眼多少像素，相机多少像素；人眼多少视场角，相机多少视场角；人眼功耗二十瓦，域控制器几百瓦。</p>
+<p>这些数字当然重要，但把它们摆在一起比大小的时候，有一件事很容易被忽略：<strong>人眼和相机根本不是同一种东西</strong>。人眼是一套「低带宽、超高能效、靠后端大脑强力补全」的感知系统；车规相机是一套「高带宽、高确定性、可标定可追溯」的测量仪器。它们各自的设计目标、失效方式、工程约束完全不同，很多看似自然的对比，其实问错了问题。</p>
+<p>这篇文章想做的是把这两套系统各自摊开来看：人眼到底强在哪、弱在哪；车规相机真正建立优势的地方在哪里；以及，当我们说「感知超过人眼」的时候，一个工程团队到底应该拿什么当标尺。</p>
+<h2 id="sec-1">人眼：一台从不输出「画面」的探测器</h2>
+<p>先说那个流传最广的问题：人眼到底相当于多少像素？</p>
+<p>答案是，<strong>这个问题本身就不成立</strong>。</p>
+<p>「57600 万像素」是最常见的一个说法，它来自一位摄影爱好者的科普推算：假设视场 120°×120°、每个像素对应 0.3 角分，纯几何外推得到 5.76 亿。这不是同行评审的测量，而且它的前提——把分辨极限直接当成采样间距——本身就有问题。类似的还有「14MP」之类的数字，经不起算术复核。</p>
+<p>真实的情况是，人眼压根就不是均匀采样的平面传感器。</p>
+<p>视网膜上感光细胞的数量确实是亿级的——传统近似是 1.2 亿视杆加 600 万到 700 万视锥，组织学实测（Curcio 等人的标本研究）给出的均值更低一些，约 9200 万视杆和 460 万视锥——但这些细胞的空间分布极度不均匀。分辨力最高的核心区域只有 1–2°，大约一个拇指指甲盖在臂长处的张角；整个中央凹在 5° 量级；偏离中心 10°，分辨力就跌到中央凹的十分之一以下。</p>
+<p>也就是说，人眼的工作方式是：<strong>低清全景 + 高分辨探针 + 每秒 3–4 次的主动扫视</strong>。你体验到「眼前一整幅高清画面」，是大脑把这些探针采样缝合出来的，不是探测器一次性拍下来的。</p>
+<p>前端还做了大量处理。视网膜不是光电二极管阵列，而是多层神经回路，在信号传出眼球之前就在做边缘增强、对比度归一化、运动检测和拮抗色处理。之后还有一道大幅缩减：感光细胞约 10⁸ 量级，视神经纤维约 10⁶ 量级，细胞数之比在一两百比一。注意这是细胞数之比，不是严格的信息压缩率，但它确实说明输出被强烈筛选过。</p>
+<p>最后，人眼没有「帧」。它是一个连续适应系统：明适应以秒计，极暗环境的暗适应可以长达数十分钟；临界闪烁融合频率（常引 60–90 Hz）是融合阈值，和「等效快门时间」是两个物理量，不能由前者推出后者。</p>
+<p>至于动态范围，人眼常引用的 10⁸:1 是<strong>明适应跨度</strong>，不是同一时刻能同时分辨的亮度范围。同一时刻、适应了某个亮度之后，瞬时动态范围大约只有 10³:1，即十档上下，而且随亮度、空间频率、对比和判据变化，并不是一个固定规格。</p>
+<p>如果一定要给这台「探测器」一个更准确的比喻，应该是：<strong>非均匀高分辨探针 + 前端特征提取 + 自适应编码 + 后端强先验补全</strong>。</p>
+<h2 id="sec-2">车规相机：把「好画质」拆成一组可验证的指标</h2>
+<p>再来看自动驾驶这一侧。以下都是典型档位的概括，具体型号差异很大，真正选型必须查 datasheet。</p>
+<p>当前高阶量产方案里，前视长焦和前视广角普遍在 8MP 档（30° 左右和 100°–120°），侧视后视 2–8MP，环视四颗 3MP 级鱼眼。传感器方面，onsemi AR0820AT 约 8.3MP、标称 140dB；Sony IMX490 其实是约 5.4MP（2896×1876）——这两个型号经常被混着引用。</p>
+<p>数据率是另一个容易凭感觉说话的地方。以 3840×2160 为例，RAW12@30fps 约 2.99 Gb/s；同一格式 60fps 约 5.97 Gb/s；YUV422 8bit@30fps 约 3.98 Gb/s。八路 RAW12@30fps 汇聚起来约 24 Gb/s——一些文章里「八路五十 Gb/s」的说法，其实是在没说明的情况下悄悄把帧率换成了 60。链路侧也因此分工明确：传未压缩或近未压缩视频用的是 GMSL2/3、FPD-Link III/IV、MIPI A-PHY 这类数 Gb/s 到十几 Gb/s 的专用链路；1000BASE-T1 只有 1Gb/s，连单路 8MP RAW12 都传不动，车规以太网主要承担控制、融合结果和域间通信，要传视频得上 Multi-Gig 或先压缩。</p>
+<p>还有一个常见的混淆：HDR 和 LFM（LED 闪烁抑制）是两回事。</p>
+<p>HDR 解决的是同一画面的明暗容纳范围，120–140dB。但要注意，这个指标<strong>多数是多曝光或多转换增益合成出来的</strong>——「单帧 HDR 输出」不等于「单次曝光 HDR」，而多曝光天然带来运动伪影的风险。真正接近同时曝光的是子像素同时曝光（IMX490 路线）或 LOFIC 架构。</p>
+<p>LFM 解决的是另一个问题：LED 灯用 PWM 调光，当曝光时间短于或接近 PWM 周期时，积分到的光量随采样相位变化，导致灯态误读和亮度跳变。它的根因是<strong>曝光采样与 PWM 不同步</strong>，而不是「卷帘快门和 LED 干涉」——卷帘快门只是额外叠加了空间条带，全局快门同样中招。这和 HDR 是两套机制，一个器件具备其中一种能力，不意味着自动具备另一种。</p>
+<h2 id="sec-3">逐项对比：先把「量的是同一个东西」搞清楚</h2>
+<p>把两套系统摆在一起，最有意思的不是谁赢谁输，而是大量对比其实两边测的不是同一个量。</p>
+<p><strong>角分辨率。</strong> 均匀采样近似下，角分每像素 ≈ 视场角 × 60 ÷ 水平像素数。8MP（3840 像素）配 100° 广角，约 1.56 角分/像素；配 30° 长焦，约 0.47 角分/像素。人眼 20/20 视力的敏锐度阈值约 1 角分。</p>
+<p>经常看到「8MP 广角只有二十多角分、远不如人眼」的说法，那是算错了——广角相机和人眼在同一个量级。但也别急着反过来宣布长焦「已优于人眼」：0.47 角分是<strong>几何采样间隔</strong>，1 角分是<strong>视觉敏锐度阈值</strong>，不是同一个测量量；而且采样间隔不等于系统分辨力，镜头 MTF、点扩散函数、对焦、像差、目标对比度、ISP 都可能是真正的限制项。</p>
+<p>能说的只有：长焦相机的采样间隔小于 1 角分。而两边真正各自成立的优势是——相机<strong>全视场同时获取</strong>（一次曝光拿到整个视场，尽管分辨力仍随投影、畸变和离轴 MTF 变化，并非全视场均一），人眼<strong>中央凹探针可选</strong>（主动决定看哪里）。人眼要看清需要先扫视过去。顺带修正一个吓人的算术：120 km/h 下一次 200ms 的扫视确实对应 6.7 米，但这 200ms 主要是扫视潜伏期和重新注视准备，期间周边视觉仍在线，真正的眼球运动只有几十毫秒——是「200ms 内车前进了 6.7 米」，不是「6.7 米全程盲开」。</p>
+<p><strong>动态范围。</strong> 这里 dB 的口径必须先说清：图像传感器的动态范围用幅值比（20·log₁₀），不是功率比。所以 120dB 是 10⁶:1，约 20 档；140dB 是 10⁷:1，约 23.3 档。对比人眼瞬时的 10³:1，车规相机在瞬时动态范围上有 3–4 个数量级的优势。</p>
+<p>但这不意味着「隧道口从此不是问题」。人眼的明暗适应涉及瞳孔反射（百毫秒级）、神经增益调节（毫秒到秒级）和化学适应（分钟级），瞳孔是第一道快速反应，「瞬时被致盲数秒、全靠化学物质」是夸大其词；道路照明规范本身也设置了过渡照明段。反过来，120–140dB 里<strong>真正可用</strong>的档数取决于信噪比，暗端噪声、镜头眩光、污挡、HDR 运动伪影、ISP 色调映射、下游检测模型，每一环都可能继续丢信息。</p>
+<p><strong>时间确定性。</strong> 这大概是车规系统真正的护城河，但优势的性质要说准。人眼没有帧，采样状态随亮度和疲劳漂移，人类反应时约 250–500ms 且不可保证；车规相机是固定帧周期、多目微秒级硬件同步，整条链路可以从曝光、ISP、SerDes、SoC、感知一路分解到规划执行。</p>
+<p>注意，拿人的 250ms 反应时去比相机的 33ms 帧周期是不公平的——系统边界不同，相机帧周期只是链路的一段，车端从感知到制动的端到端延迟通常也在百毫秒量级。<strong>车规赢在确定性和可分解，不一定赢在绝对更快</strong>。而且「带时间戳」不等于「整条链路有可证明的时延上界」，要给上界需要完整的 WCET（最坏情况执行时间）分析和缓冲建模。</p>
+<p><strong>深度。</strong> 人眼的立体视常被说成「60 米外就失效」，这不是生理硬截止，需要区分两个量：相对无穷远的<strong>会聚视差</strong>约等于 b/z（瞳距 65mm 时，60m 处仍有约 223 角秒）；而<strong>区分两个目标深度差</strong>的视差约等于 b·Δz/z²，60m 处区分 1 米深度差只剩约 3.7 角秒，接近阈值。随距离平方恶化的是深度分辨力和绝对测距精度，不是视差本身突然消失——大目标的相对前后序，人能分辨的距离远不止 60 米。</p>
+<p>行业选择上，也不存在「用脚投票集体转向激光雷达」这回事：Tesla Vision 是纯摄像头路线，Mobileye SuperVision 是摄像头核心，Subaru EyeSight 长期使用双目视差直接估距。正确的理解是传感器分工：相机同时承担语义与几何信息获取，LiDAR 和毫米波雷达提供另一条距离/速度测量通道，上不上取决于功能安全需求、成本、作用距离和冗余策略。</p>
+<p><strong>能效。</strong> 这是被最多人引用、也最容易被引用错的一项。</p>
+<p>「大脑只耗 20 瓦，所以人眼能效高三个数量级」——这个 20W 是<strong>整脑</strong>功耗，不是视觉系统，更不是全身（成年人静息全身约 80–100W）。拿它去除以混用了芯片、模组、开发套件、整机四种口径的域控功耗，得出的任何倍数都是修辞。</p>
+<p>更根本的问题是：<strong>功耗比不等于能效比</strong>。要算「感知能效」，必须有统一的任务定义、精度/召回、延迟、作用距离和系统边界。没有这些，怎么比都是修辞。至少应该分层：传感器层（视网膜 vs 单颗约 1W 量级的车规 CMOS，八颗约 4–12W）、前端处理层（视网膜神经回路 vs ISP）、传输层（视神经 vs SerDes）、后端计算层（视觉皮层与全脑协同 vs 几十到数百瓦的 SoC）。跨层比值可以启发直觉，不能作为结论。</p>
+<p>顺带一提，「人类驾驶员都是 L4 级」是对 SAE J3016 的误用——分级的对象是驾驶自动化系统，人开车属于 Level 0。</p>
+<p><strong>可标定与可追溯。</strong> 这是人眼完全不具备、而量产安全系统赖以建立的一项：相机有出厂内外参标定、畸变模型、在线自标定、配置记录和故障检测；人眼没有内参式的标定，也没有机器日志接口——尽管视力、对比敏感度、眼动本身都是可测的。</p>
+<p>但这一侧也要避免说满。不是「所有相机都要求 ASIL-B」：ASIL 等级来自危害分析（HARA）向安全目标的分配，器件通常只能声称「支持到某一 ASIL 等级」，不等于系统级认证。装有相机也不等于全程可追溯，需要配置管理、存储与数据完整性管理才能形成证据链。而且功能安全远不止 ISO 26262：相机没有任何硬件故障，不代表感知功能满足安全要求——性能不足、误检漏检、运行设计域边界，这些都属于 ISO 21448（SOTIF，预期功能安全）的范畴。</p>
+<h2 id="sec-4">事件相机：最像视网膜，也最不像相机</h2>
+<p>在所有传感器里，事件相机（DVS）的设计动机确实最贴近视网膜：不按固定周期积分，而是每个像素只在亮度变化超过阈值时报告一个事件。静止场景数据率接近零，时间戳量化步长达到微秒级（Prophesee GenX320、索尼 IMX636 标称约 1µs），动态范围通常超过 120dB。</p>
+<p>两个量必须分清：<strong>时间戳量化步长</strong>不保证<strong>绝对时间误差</strong>，讨论同步与可追溯性时不能拿标称步长当精度用；而<strong>像素响应延迟</strong>（IMX636 约 &lt;100µs、GenX320 约 &lt;150µs，在 1000 lux 测试条件下）在弱光下会显著变慢到毫秒级。同理，「无运动模糊」也说过头了——事件拥塞、低照度延迟、像素带宽限制和噪声都会在高速运动下引入不确定性。分辨率方面，商业器件从 320×320 到约 0.9MP 的 HD 档都有，「主流 1MP」并不准确。</p>
+<p>它的合理定位是<strong>补充通道</strong>：在隧道口、雨夜、高速接近这类高动态高速场景，与帧相机互补。但由此说「人眼就是事件相机」，同样是过度类比——视网膜的处理远不止事件编码。</p>
+<h2 id="sec-5">真正该用的标尺</h2>
+<p>绕了这一大圈，回到最初的问题：「感知超过人眼」到底该怎么度量？</p>
+<p>首先，<strong>放弃「等效像素」这种比法</strong>。「人眼 14MP/576MP」这类数字要么推导就是错的，要么即便算对了也不回答任何工程问题。「MP 对 MP」不告诉你目标能不能被认出来。工程上该问的是：<strong>每度像素数、目标在规定的距离上占多少像素、给定对比度下的检测/识别距离、可分辨的线对</strong>——这才是选型语言。</p>
+<p>其次，<strong>把带宽和算力预算最早钉死</strong>。数据率不直接决定架构，但链路带宽和算力预算必须最早进入约束，因为它们最难在后期补救：分辨率、帧率、压缩策略、ROI、ISP 前置和算法算力会互相牵制，越晚改牵连越广。</p>
+<p>第三，<strong>一切对比必须有对称的系统边界</strong>。人脑功耗比芯片功耗、人的反应时比相机帧周期、细胞数之比当信息压缩率、语音熵率比神经脉冲率——这些对比的共同问题不是数字错，而是两边测的东西不一样。写「A 优于 B」之前，先确认两边是同一个测量量，且系统边界与测量条件一致，或者把差异明写出来。</p>
+<p>第四，<strong>区分「有输出」和「任务可用」</strong>。传感器出了像素，不等于感知任务可用；「可用」必须同时给定曝光、光圈、目标尺寸、信噪比、识别率和允许的运动模糊。「时间戳精度 1µs」也不等于「整条链路有一微秒级的确定性」。</p>
+<p>把这些放在一起，结论其实很朴素：</p>
+<p><strong>造自动驾驶的难点，从来不是「画质超过人眼」，而是<strong>用可验证、可量产一致的方式，达到并超过人眼在真实路况下的可用感知</strong>。</strong></p>
+<p>人眼是几十亿年演化出来的奇迹：低带宽、超高能效、靠先验补全出一个连贯世界。但它不可标定、不可追溯、状态随疲劳漂移、失效方式无法预知。车规相机平庸得多，也强得多：每一档动态范围、每一个像素、每一毫秒延迟都可以被规定、被测量、被复现、被审计。</p>
+<p>自动驾驶不需要复刻人眼。它需要做的，是把「看清楚」这件事，从一种生物能力，变成一项工程承诺。</p>
+<h2 id="sec-6">附：本文涉及的文献与资料</h2>
+<p>已核实（DOI 经 Crossref 校验）：</p>
+<p>- Coupé, C., Oh, Y. M., Dediu, D., &amp; Pellegrino, F. (2019). Different languages, similar encoding efficiency: Comparable information rates across the human communicative niche. <em>Science Advances</em>. DOI: 10.1126/sciadv.aaw2594</p>
+<p>- Rayner, K., Schotter, E. R., Masson, M. E. J., Potter, M. C., &amp; Treiman, R. (2016). So Much to Read, So Little Time: How Do We Read, and Can Speed Reading Help? <em>Psychological Science in the Public Interest</em>. DOI: 10.1177/1529100615623267</p>
+<p>- Miller, G. A., &amp; Nicely, P. E. (1955). An Analysis of Perceptual Confusions Among Some English Consonants. <em>JASA</em>. DOI: 10.1121/1.1907526</p>
+<p>器件与标准：onsemi AR0820AT datasheet；Sony IMX490 产品页；Prophesee GenX320 / IMX636 手册；ISO 26262、ISO 21448（SOTIF）、SAE J3016。</p>
+<p>视网膜光感受器计数参考 Curcio 等 (1990) 的组织学研究；「576MP」流传版本实际出自 Roger N. Clark 的科普推算（clarkvision.com），仅作说法溯源，不作为数据依据。</p>
+<p>本文所有数值用于数量级判断与建立直觉；用于精确设计前，请查对应器件 datasheet 与原始文献。</p>
+<footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/自动驾驶/" rel="tag"># 自动驾驶</a>
+          
+        </div>
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+
+    <div class="post-spread">
+      
+    </div>
+  </div>
+
+
+          </div>
+          
+
+
+          
+
+  
+
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+
+      <section class="site-overview-wrap sidebar-panel sidebar-panel-active">
+        <div class="site-overview">
+          <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+            
+              <img class="site-author-image" itemprop="image"
+                src="/images/avatar.jpg"
+                alt="鲨鱼观海" />
+            
+              <p class="site-author-name" itemprop="name">鲨鱼观海</p>
+              <p class="site-description motion-element" itemprop="description">生活随笔 高效学习 自动驾驶 数据分析 交叉领域 读书笔记 Coder&Engineer</p>
+          </div>
+
+          <nav class="site-state motion-element">
+
+            
+              <div class="site-state-item site-state-posts">
+              
+                <a href="/archives/">
+              
+                  <span class="site-state-item-count">166</span>
+                  <span class="site-state-item-name">日志</span>
+                </a>
+              </div>
+            
+
+            
+
+            
+              
+              
+              <div class="site-state-item site-state-tags">
+                <a href="/tags/index.html">
+                  <span class="site-state-item-count">21</span>
+                  <span class="site-state-item-name">标签</span>
+                </a>
+              </div>
+            
+
+          </nav>
+
+          
+
+          
+
+          
+          
+
+          
+          
+
+          
+
+        </div>
+      </section>
+
+      
+
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright">&copy; <span itemprop="copyrightYear">2020</span>
+  <span class="with-love">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">鲨鱼观海</span>
+
+  
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-area-chart"></i>
+    </span>
+    
+      <span class="post-meta-item-text">Site words total count&#58;</span>
+    
+    <span title="Site words total count">281.9k </span>
+  
+</div>
+
+
+  <div class="powered-by">由 <a class="theme-link" target="_blank" href="https://hexo.io">Hexo</a> 强力驱动</div>
+
+
+
+
+  <span class="post-meta-divider">|</span>
+
+
+
+  <div class="theme-info">
+  <span> <a href="http://www.beian.miit.gov.cn/" style="font-weight: bold">豫ICP备19024762号</a></span>
+  </div>
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+          <span id="scrollpercent"><span>0</span>%</span>
+        
+      </div>
+    
+
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
+  
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=5.1.4"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=5.1.4"></script>
+
+
+
+  
+  
+
+
+  <script type="text/javascript" src="/js/src/affix.js?v=5.1.4"></script>
+
+  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=5.1.4"></script>
+
+
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.4"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=5.1.4"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.4"></script>
+
+
+
+  
+
+
+  
+
+
+
+
+	
+
+
+
+
+
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  <script type="text/javascript">
+    // Popup Window;
+    var isfetched = false;
+    var isXml = true;
+    // Search DB path;
+    var search_path = "search.xml";
+    if (search_path.length === 0) {
+      search_path = "search.xml";
+    } else if (/json$/i.test(search_path)) {
+      isXml = false;
+    }
+    var path = "/" + search_path;
+    // monitor main search box;
+
+    var onPopupClose = function (e) {
+      $('.popup').hide();
+      $('#local-search-input').val('');
+      $('.search-result-list').remove();
+      $('#no-result').remove();
+      $(".local-search-pop-overlay").remove();
+      $('body').css('overflow', '');
+    }
+
+    function proceedsearch() {
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay"></div>')
+        .css('overflow', 'hidden');
+      $('.search-popup-overlay').click(onPopupClose);
+      $('.popup').toggle();
+      var $localSearchInput = $('#local-search-input');
+      $localSearchInput.attr("autocapitalize", "none");
+      $localSearchInput.attr("autocorrect", "off");
+      $localSearchInput.focus();
+    }
+
+    // search function;
+    var searchFunc = function(path, search_id, content_id) {
+      'use strict';
+
+      // start loading animation
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay">' +
+          '<div id="search-loading-icon">' +
+          '<i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>' +
+          '</div>' +
+          '</div>')
+        .css('overflow', 'hidden');
+      $("#search-loading-icon").css('margin', '20% auto 0 auto').css('text-align', 'center');
+
+      $.ajax({
+        url: path,
+        dataType: isXml ? "xml" : "json",
+        async: true,
+        success: function(res) {
+          // get the contents from search data
+          isfetched = true;
+          $('.popup').detach().appendTo('.header-inner');
+          var datas = isXml ? $("entry", res).map(function() {
+            return {
+              title: $("title", this).text(),
+              content: $("content",this).text(),
+              url: $("url" , this).text()
+            };
+          }).get() : res;
+          var input = document.getElementById(search_id);
+          var resultContent = document.getElementById(content_id);
+          var inputEventFunction = function() {
+            var searchText = input.value.trim().toLowerCase();
+            var keywords = searchText.split(/[\s\-]+/);
+            if (keywords.length > 1) {
+              keywords.push(searchText);
+            }
+            var resultItems = [];
+            if (searchText.length > 0) {
+              // perform local searching
+              datas.forEach(function(data) {
+                var isMatch = false;
+                var hitCount = 0;
+                var searchTextCount = 0;
+                var title = data.title.trim();
+                var titleInLowerCase = title.toLowerCase();
+                var content = data.content.trim().replace(/<[^>]+>/g,"");
+                var contentInLowerCase = content.toLowerCase();
+                var articleUrl = decodeURIComponent(data.url);
+                var indexOfTitle = [];
+                var indexOfContent = [];
+                // only match articles with not empty titles
+                if(title != '') {
+                  keywords.forEach(function(keyword) {
+                    function getIndexByWord(word, text, caseSensitive) {
+                      var wordLen = word.length;
+                      if (wordLen === 0) {
+                        return [];
+                      }
+                      var startPosition = 0, position = [], index = [];
+                      if (!caseSensitive) {
+                        text = text.toLowerCase();
+                        word = word.toLowerCase();
+                      }
+                      while ((position = text.indexOf(word, startPosition)) > -1) {
+                        index.push({position: position, word: word});
+                        startPosition = position + wordLen;
+                      }
+                      return index;
+                    }
+
+                    indexOfTitle = indexOfTitle.concat(getIndexByWord(keyword, titleInLowerCase, false));
+                    indexOfContent = indexOfContent.concat(getIndexByWord(keyword, contentInLowerCase, false));
+                  });
+                  if (indexOfTitle.length > 0 || indexOfContent.length > 0) {
+                    isMatch = true;
+                    hitCount = indexOfTitle.length + indexOfContent.length;
+                  }
+                }
+
+                // show search results
+
+                if (isMatch) {
+                  // sort index by position of keyword
+
+                  [indexOfTitle, indexOfContent].forEach(function (index) {
+                    index.sort(function (itemLeft, itemRight) {
+                      if (itemRight.position !== itemLeft.position) {
+                        return itemRight.position - itemLeft.position;
+                      } else {
+                        return itemLeft.word.length - itemRight.word.length;
+                      }
+                    });
+                  });
+
+                  // merge hits into slices
+
+                  function mergeIntoSlice(text, start, end, index) {
+                    var item = index[index.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    var hits = [];
+                    var searchTextCountInSlice = 0;
+                    while (position + word.length <= end && index.length != 0) {
+                      if (word === searchText) {
+                        searchTextCountInSlice++;
+                      }
+                      hits.push({position: position, length: word.length});
+                      var wordEnd = position + word.length;
+
+                      // move to next position of hit
+
+                      index.pop();
+                      while (index.length != 0) {
+                        item = index[index.length - 1];
+                        position = item.position;
+                        word = item.word;
+                        if (wordEnd > position) {
+                          index.pop();
+                        } else {
+                          break;
+                        }
+                      }
+                    }
+                    searchTextCount += searchTextCountInSlice;
+                    return {
+                      hits: hits,
+                      start: start,
+                      end: end,
+                      searchTextCount: searchTextCountInSlice
+                    };
+                  }
+
+                  var slicesOfTitle = [];
+                  if (indexOfTitle.length != 0) {
+                    slicesOfTitle.push(mergeIntoSlice(title, 0, title.length, indexOfTitle));
+                  }
+
+                  var slicesOfContent = [];
+                  while (indexOfContent.length != 0) {
+                    var item = indexOfContent[indexOfContent.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    // cut out 100 characters
+                    var start = position - 20;
+                    var end = position + 80;
+                    if(start < 0){
+                      start = 0;
+                    }
+                    if (end < position + word.length) {
+                      end = position + word.length;
+                    }
+                    if(end > content.length){
+                      end = content.length;
+                    }
+                    slicesOfContent.push(mergeIntoSlice(content, start, end, indexOfContent));
+                  }
+
+                  // sort slices in content by search text's count and hits' count
+
+                  slicesOfContent.sort(function (sliceLeft, sliceRight) {
+                    if (sliceLeft.searchTextCount !== sliceRight.searchTextCount) {
+                      return sliceRight.searchTextCount - sliceLeft.searchTextCount;
+                    } else if (sliceLeft.hits.length !== sliceRight.hits.length) {
+                      return sliceRight.hits.length - sliceLeft.hits.length;
+                    } else {
+                      return sliceLeft.start - sliceRight.start;
+                    }
+                  });
+
+                  // select top N slices in content
+
+                  var upperBound = parseInt('1');
+                  if (upperBound >= 0) {
+                    slicesOfContent = slicesOfContent.slice(0, upperBound);
+                  }
+
+                  // highlight title and content
+
+                  function highlightKeyword(text, slice) {
+                    var result = '';
+                    var prevEnd = slice.start;
+                    slice.hits.forEach(function (hit) {
+                      result += text.substring(prevEnd, hit.position);
+                      var end = hit.position + hit.length;
+                      result += '<b class="search-keyword">' + text.substring(hit.position, end) + '</b>';
+                      prevEnd = end;
+                    });
+                    result += text.substring(prevEnd, slice.end);
+                    return result;
+                  }
+
+                  var resultItem = '';
+
+                  if (slicesOfTitle.length != 0) {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
+                  } else {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + title + "</a>";
+                  }
+
+                  slicesOfContent.forEach(function (slice) {
+                    resultItem += "<a href='" + articleUrl + "'>" +
+                      "<p class=\"search-result\">" + highlightKeyword(content, slice) +
+                      "...</p>" + "</a>";
+                  });
+
+                  resultItem += "</li>";
+                  resultItems.push({
+                    item: resultItem,
+                    searchTextCount: searchTextCount,
+                    hitCount: hitCount,
+                    id: resultItems.length
+                  });
+                }
+              })
+            };
+            if (keywords.length === 1 && keywords[0] === "") {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-search fa-5x" /></div>'
+            } else if (resultItems.length === 0) {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-frown-o fa-5x" /></div>'
+            } else {
+              resultItems.sort(function (resultLeft, resultRight) {
+                if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
+                  return resultRight.searchTextCount - resultLeft.searchTextCount;
+                } else if (resultLeft.hitCount !== resultRight.hitCount) {
+                  return resultRight.hitCount - resultLeft.hitCount;
+                } else {
+                  return resultRight.id - resultLeft.id;
+                }
+              });
+              var searchResultList = '<ul class=\"search-result-list\">';
+              resultItems.forEach(function (result) {
+                searchResultList += result.item;
+              })
+              searchResultList += "</ul>";
+              resultContent.innerHTML = searchResultList;
+            }
+          }
+
+          if ('auto' === 'auto') {
+            input.addEventListener('input', inputEventFunction);
+          } else {
+            $('.search-icon').click(inputEventFunction);
+            input.addEventListener('keypress', function (event) {
+              if (event.keyCode === 13) {
+                inputEventFunction();
+              }
+            });
+          }
+
+          // remove loading animation
+          $(".local-search-pop-overlay").remove();
+          $('body').css('overflow', '');
+
+          proceedsearch();
+        }
+      });
+    }
+
+    // handle and trigger popup window;
+    $('.popup-trigger').click(function(e) {
+      e.stopPropagation();
+      if (isfetched === false) {
+        searchFunc(path, 'local-search-input', 'local-search-result');
+      } else {
+        proceedsearch();
+      };
+    });
+
+    $('.popup-btn-close').click(onPopupClose);
+    $('.popup').click(function(e){
+      e.stopPropagation();
+    });
+    $(document).on('keyup', function (event) {
+      var shouldDismissSearchPopup = event.which === 27 &&
+        $('.search-popup').is(':visible');
+      if (shouldDismissSearchPopup) {
+        onPopupClose();
+      }
+    });
+  </script>
+
+
+
+
+
+  
+
+  
+
+  
+<script>
+(function(){
+    var bp = document.createElement('script');
+    var curProtocol = window.location.protocol.split(':')[0];
+    if (curProtocol === 'https') {
+        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+    }
+    else {
+        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+    }
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+  
+  
+
+  
+  
+
+
+  
+
+  
+
+</body>
+</html>
